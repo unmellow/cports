@@ -1,6 +1,6 @@
 pkgname = "arcan"
 pkgver = "0.7.0.1"
-pkgrel = 0
+pkgrel = 1
 build_style = "cmake"
 configure_args = [
     "-DCMAKE_POLICY_VERSION_MINIMUM=3.5",
@@ -16,9 +16,13 @@ hostmakedepends = [
 ]
 makedepends = [
     "chimerautils-devel",
+    "espeak-ng-devel",
     "ffmpeg-devel",
+    "file-devel",
     "freetype-devel",
+    "hunspell-devel",
     "libdrm-devel",
+    "libvncserver-devel",
     "libxkbcommon-devel",
     "luajit-devel",
     "mesa-devel",
@@ -26,7 +30,9 @@ makedepends = [
     "musl-bsd-headers",
     "openal-soft-devel",
     "sqlite-devel",
+    "tesseract-devel",
     "udev-devel",
+    "vlc-devel",
     "wayland-devel",
     "wayland-protocols",
     "xcb-util-devel",
@@ -54,6 +60,13 @@ def _(self):
     self.subdesc = "media encode frameserver"
     self.depends = [self.parent]
     return ["usr/bin/afsrv_encode"]
+
+
+@subpackage("arcan-decode")
+def _(self):
+    self.subdesc = "media decode frameserver"
+    self.depends = [self.parent]
+    return ["usr/bin/afsrv_decode"]
 
 
 def post_install(self):
