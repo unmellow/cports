@@ -1,0 +1,5 @@
+Name: mupdf
+Description: Library for rendering PDF documents
+URL: https://mupdf.com
+Version: @@VERSION@@
+Libs: -lmupdf
